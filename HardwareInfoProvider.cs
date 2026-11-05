@@ -1,4 +1,11 @@
-﻿using System;
+﻿// References
+// GrantMeStrength (2021) CIM_CHASSIS class - Win32 apps, MicrosoftLearn.
+// Available at: https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/cim-chassis (Accessed: October 26, 2026)
+//
+// Win32_SystemEnclosure - powershell.One (2020) Powershell.one.
+// Available at: https://powershell.one/wmi/root/cimv2/win32_systemenclosure (Accessed: October 26, 2026)
+
+using System;
 using System.Collections.Generic;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
