@@ -29,7 +29,7 @@ namespace Scottish_Glen_Asset_Tracking
         {
             try
             {
-                AssetDataAccess dataAccess = new AssetDataAccess();
+                AssetManager dataAccess = new AssetManager();
 
                 // Display the total number of employees
                 lblTotalEmployeeCount.Text =
@@ -52,7 +52,7 @@ namespace Scottish_Glen_Asset_Tracking
         {
             try
             {
-                AssetDataAccess dataAccess = new AssetDataAccess();
+                AssetManager dataAccess = new AssetManager();
 
                 dgvEmployees.DataSource = dataAccess.GetEmployees();
 
@@ -80,7 +80,7 @@ namespace Scottish_Glen_Asset_Tracking
         {
             try
             {
-                AssetDataAccess dataAccess = new AssetDataAccess();
+                AssetManager dataAccess = new AssetManager();
 
                 cmbDepartment.DataSource = dataAccess.GetDepartments();
                 cmbDepartment.DisplayMember = "DepartmentName";
@@ -172,7 +172,7 @@ namespace Scottish_Glen_Asset_Tracking
                         cmbDepartment.SelectedValue)
                 };
 
-                AssetDataAccess dataAccess = new AssetDataAccess();
+                AssetManager dataAccess = new AssetManager();
 
                 int rowsAffected = dataAccess.UpdateEmployee(employee);
 
@@ -250,7 +250,7 @@ namespace Scottish_Glen_Asset_Tracking
                     DepartmentID = Convert.ToInt32(cmbDepartment.SelectedValue)
                 };
 
-                AssetDataAccess dataAccess = new AssetDataAccess();
+                AssetManager dataAccess = new AssetManager();
 
                 dataAccess.AddEmployee(employee);
 
@@ -311,7 +311,7 @@ namespace Scottish_Glen_Asset_Tracking
 
             try
             {
-                AssetDataAccess dataAccess = new AssetDataAccess();
+                AssetManager dataAccess = new AssetManager();
 
                 int rowsAffected = dataAccess.DeleteEmployee(employeeID);
 
