@@ -25,8 +25,8 @@ namespace Scottish_Glen_Asset_Tracking
         {
             try
             {
-                AssetDataAccess dataAccess =
-                    new AssetDataAccess();
+                AssetManager dataAccess =
+                    new AssetManager();
 
                 dgvDepartments.DataSource =
                     dataAccess.GetDepartments();
