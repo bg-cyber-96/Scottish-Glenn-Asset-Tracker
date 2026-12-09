@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace Scottish_Glen_Asset_Tracking
 {
-    internal class Asset
+    internal class HardwareAsset    /// Renamed from 'Asset', becayse software is now also tracked as an asset.
     {
-        public int AssetID { get; set; }
+        public int HardwareAssetID { get; set; }    /// Renamed from 'AssetID'
         public string SystemName { get; set; }
         public string Model { get; set; }
         public string Manufacturer { get; set; }
