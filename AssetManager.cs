@@ -10,11 +10,11 @@ using System.Data;
 
 namespace Scottish_Glen_Asset_Tracking
 {
-    internal class AssetDataAccess
+    internal class AssetManager     // Renamed from 'AssetDataAccess'
     {
         private readonly string connectionString;
 
-        public AssetDataAccess()
+        public AssetManager()
         {
             connectionString = ConfigurationManager
                 .ConnectionStrings["ScottishGlenConnection"]
@@ -69,7 +69,7 @@ namespace Scottish_Glen_Asset_Tracking
             return employees;
         }
 
-        public DataTable GetAssets()
+        public DataTable ViewHardwareAssets()
         {
             DataTable assets = new DataTable();
 
@@ -77,14 +77,14 @@ namespace Scottish_Glen_Asset_Tracking
                    new SqlConnection(connectionString))
             {
                 string query =
-                    "SELECT a.AssetID, a.SystemName, a.Model, " +
+                    "SELECT a.HardwareAssetID, a.SystemName, a.Model, " +
                     "a.Manufacturer, a.AssetType, a.IPAddress, " +
                     "a.PurchaseDate, a.Notes, a.EmployeeID, " +
                     "e.FirstName, e.LastName " +
-                    "FROM dbo.Assets AS a " +
+                    "FROM dbo.HardwareAssets AS a " +
                     "INNER JOIN dbo.Employees AS e " +
                     "ON a.EmployeeID = e.EmployeeID " +
-                    "ORDER BY a.AssetID;";
+                    "ORDER BY a.HardwareAssetID;";
 
                 using (SqlDataAdapter adapter =
                        new SqlDataAdapter(query, connection))
@@ -96,12 +96,12 @@ namespace Scottish_Glen_Asset_Tracking
             return assets;
         }
 
-        public int GetAssetCount()
+        public int GetHardwareAssetCount()
         {
             using (SqlConnection connection =
                    new SqlConnection(connectionString))
             {
-                string query = "SELECT COUNT(*) FROM dbo.Assets;";
+                string query = "SELECT COUNT(*) FROM dbo.HardwareAssets;";
 
                 using (SqlCommand command =
                        new SqlCommand(query, connection))
@@ -216,13 +216,13 @@ namespace Scottish_Glen_Asset_Tracking
             }
         }
 
-        public int AddAsset(Asset asset)
+        public int AddHardwareAsset(HardwareAsset asset)
         {
             using (SqlConnection connection =
                    new SqlConnection(connectionString))
             {
                 string query = @"
-                    INSERT INTO dbo.Assets
+                    INSERT INTO dbo.HardwareAssets
                         (SystemName, Model, Manufacturer, AssetType,
                          IPAddress, PurchaseDate, Notes, EmployeeID)
                     VALUES
@@ -265,13 +265,13 @@ namespace Scottish_Glen_Asset_Tracking
             }
         }
 
-        public int UpdateAsset(Asset asset)
+        public int UpdateHardwareAsset(HardwareAsset asset)
         {
             using (SqlConnection connection =
                    new SqlConnection(connectionString))
             {
                 string query = @"
-                    UPDATE dbo.Assets
+                    UPDATE dbo.HardwareAssets
                     SET SystemName = @SystemName,
                     Model = @Model,
                     Manufacturer = @Manufacturer,
@@ -280,7 +280,7 @@ namespace Scottish_Glen_Asset_Tracking
                     PurchaseDate = @PurchaseDate,
                     Notes = @Notes,
                     EmployeeID = @EmployeeID
-                    WHERE AssetID = @AssetID;";
+                    WHERE HardwareAssetID = @HardwareAssetID;";
 
                 using (SqlCommand command =
                        new SqlCommand(query, connection))
@@ -310,7 +310,7 @@ namespace Scottish_Glen_Asset_Tracking
                         "@EmployeeID", asset.EmployeeID);
 
                     command.Parameters.AddWithValue(
-                        "@AssetID", asset.AssetID);
+                        "@HardwareAssetID", asset.HardwareAssetID);
 
                     connection.Open();
 
@@ -319,20 +319,20 @@ namespace Scottish_Glen_Asset_Tracking
             }
         }
 
-        public int DeleteAsset(int assetID)
+        public int DeleteHardwareAsset(int assetID)
         {
             using (SqlConnection connection =
                    new SqlConnection(connectionString))
             {
                 string query = @"
-                    DELETE FROM dbo.Assets
-                    WHERE AssetID = @AssetID;";
+                    DELETE FROM dbo.HardwareAssets
+                    WHERE HardwareAssetID = @HardwareAssetID;";
 
                 using (SqlCommand command =
                        new SqlCommand(query, connection))
                 {
                     command.Parameters.Add(
-                        "@AssetID", SqlDbType.Int).Value = assetID;
+                        "@HardwareAssetID", SqlDbType.Int).Value = assetID;
 
                     connection.Open();
 
