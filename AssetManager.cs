@@ -340,5 +340,154 @@ namespace Scottish_Glen_Asset_Tracking
                 }
             }
         }
+
+        // Collects the operating system details of the device the application
+        // is running on
+        public SoftwareAsset CollectSoftwareDetails()
+        {
+            SoftwareInfoProvider software = new SoftwareInfoProvider();
+
+            return new SoftwareAsset
+            {
+                OSName = software.GetOSName(),
+                OSVersion = software.GetOSVersion(),
+                Manufacturer = software.GetOSManufacturer(),
+            };
+        }
+
+        // Rerutn all software assets
+        public DataTable GetSoftwareAssets()
+        {
+            DataTable software = new DataTable();
+
+            using (SqlConnection connection =
+                   new SqlConnection(connectionString))
+            {
+                string query =
+                    "SELECT SoftwareAssetID, OSName, OSVersion, Manufacturer " +
+                    "FROM dbo.SoftwareAssets " +
+                    "ORDER BY SoftwareAssetID;";
+
+                using (SqlDataAdapter adapter =
+                       new SqlDataAdapter(query, connection))
+                {
+                    adapter.Fill(software);
+                }
+            }
+
+            return software;
+        }
+
+        // Returns the total number of sotfware assets
+        public int GetSoftwareAssetCount()
+        {
+            using (SqlConnection connection =
+                   new SqlConnection(connectionString))
+            {
+                string query = "SELECT COUNT(*) FROM dbo.SoftwareAssets;";
+
+                using (SqlCommand command =
+                       new SqlCommand(query, connection))
+                {
+                    connection.Open();
+
+                    return (int)command.ExecuteScalar();
+                }
+            }
+        }
+
+        // Inserts a new software asset and retuns its generated ID.
+        // Returns a SqlException with #2627 if the same OS name, version
+        // and manufacturer already exist.
+        public int AddSoftwareAsset(SoftwareAsset software)
+        {
+            using (SqlConnection connection =
+                   new SqlConnection(connectionString))
+            {
+                string query = @"
+                    INSERT INTO dbo.SoftwareAssets
+                        (OSName, OSVersion, Manufacturer)
+                    VALUES
+                        (@OSName, @OSVersion, @Manufacturer);
+
+                    SELECT CAST(SCOPE_IDENTITY() AS INT);";
+
+                using (SqlCommand command =
+                       new SqlCommand(query, connection))
+                {
+                    command.Parameters.Add("@OSName",
+                        SqlDbType.NVarChar, 150).Value = software.OSName;
+
+                    command.Parameters.Add("@OSVersion",
+                        SqlDbType.NVarChar, 100).Value = software.OSVersion;
+
+                    command.Parameters.Add("@Manufacturer",
+                        SqlDbType.NVarChar, 150).Value = software.Manufacturer;
+
+                    connection.Open();
+
+                    return (int)command.ExecuteScalar();
+                }
+            }
+        }
+
+        // Updates an existing software asset
+        public int UpdateSoftwareAsset(SoftwareAsset software)
+        {
+            using (SqlConnection connection =
+                   new SqlConnection(connectionString))
+            {
+                string query = @"
+                    UPDATE dbo.SoftwareAssets
+                    SET OSName = @OSName,
+                        OSVersion = @OSVersion,
+                        Manufacturer = @Manufacturer
+                    WHERE SoftwareAssetID = @SoftwareAssetID;";
+
+                using (SqlCommand command =
+                       new SqlCommand(query, connection))
+                {
+                    command.Parameters.Add("@OSName",
+                        SqlDbType.NVarChar, 150).Value = software.OSName;
+
+                    command.Parameters.Add("@OSVersion",
+                        SqlDbType.NVarChar, 100).Value = software.OSVersion;
+
+                    command.Parameters.Add("@Manufacturer",
+                        SqlDbType.NVarChar, 150).Value = software.Manufacturer;
+
+                    command.Parameters.Add("@SoftwareAssetID",
+                        SqlDbType.Int).Value = software.SoftwareAssetID;
+
+                    connection.Open();
+
+                    return command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        // Deletes the software asset. Its link to hardware assets is
+        // removed automatically
+        public int DeleteSoftwareAsset(int softwareAssetID)
+        {
+            using (SqlConnection connection =
+                   new SqlConnection(connectionString))
+            {
+                string query = @"
+                    DELETE FROM dbo.SoftwareAssets
+                    WHERE SoftwareAssetID = @SoftwareAssetID;";
+
+                using (SqlCommand command =
+                       new SqlCommand(query, connection))
+                {
+                    command.Parameters.Add("@SoftwareAssetID",
+                        SqlDbType.Int).Value = softwareAssetID;
+
+                    connection.Open();
+
+                    return command.ExecuteNonQuery();
+                }
+            }
+        }
     }
 }
