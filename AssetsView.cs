@@ -34,15 +34,15 @@ namespace Scottish_Glen_Asset_Tracking
         {
             try
             {
-                AssetDataAccess dataAccess = new AssetDataAccess();
+                AssetManager dataAccess = new AssetManager();
 
                 lblTotalAssetsCount.Text =
-                    dataAccess.GetAssetCount().ToString();
+                    dataAccess.GetHardwareAssetCount().ToString();
 
                 lblTotalEmployeesCount.Text =
                     dataAccess.GetEmployeeCount().ToString();
 
-                dgvAssets.DataSource = dataAccess.GetAssets();
+                dgvAssets.DataSource = dataAccess.ViewHardwareAssets();
             }
             catch (Exception ex)
             {
@@ -80,7 +80,7 @@ namespace Scottish_Glen_Asset_Tracking
         {
             try
             {
-                AssetDataAccess dataAccess = new AssetDataAccess();
+                AssetManager dataAccess = new AssetManager();
 
                 DataTable employees = dataAccess.GetEmployees();
 
@@ -160,7 +160,7 @@ namespace Scottish_Glen_Asset_Tracking
                 return;
             }
 
-            Asset asset = new Asset
+            HardwareAsset asset = new HardwareAsset
             {
                 SystemName = txtSystemName.Text.Trim(),
                 Manufacturer = txtManufacturer.Text.Trim(),
@@ -177,9 +177,9 @@ namespace Scottish_Glen_Asset_Tracking
 
             try
             {
-                AssetDataAccess dataAccess = new AssetDataAccess();
+                AssetManager dataAccess = new AssetManager();
 
-                int newAssetID = dataAccess.AddAsset(asset);
+                int newAssetID = dataAccess.AddHardwareAsset(asset);
 
                 LoadDashboardData();
 
@@ -212,7 +212,7 @@ namespace Scottish_Glen_Asset_Tracking
             DataGridViewRow row = dgvAssets.Rows[e.RowIndex];
 
             selectedAssetID = Convert.ToInt32(
-                row.Cells["AssetID"].Value );
+                row.Cells["HardwareAssetID"].Value );   // Changed to HardwareAssetID
 
             txtSystemName.Text =
                 row.Cells["SystemName"].Value?.ToString() ?? "";
@@ -293,9 +293,9 @@ namespace Scottish_Glen_Asset_Tracking
                 return;
             }
 
-            Asset asset = new Asset
+            HardwareAsset asset = new HardwareAsset
             {
-                AssetID = selectedAssetID,
+                HardwareAssetID = selectedAssetID,
                 SystemName = txtSystemName.Text.Trim(),
                 Manufacturer = txtManufacturer.Text.Trim(),
                 Model = txtModel.Text.Trim(),
@@ -311,8 +311,8 @@ namespace Scottish_Glen_Asset_Tracking
 
             try
             {
-                AssetDataAccess dataAccess = new AssetDataAccess();
-                dataAccess.UpdateAsset(asset);
+                AssetManager dataAccess = new AssetManager();
+                dataAccess.UpdateHardwareAsset(asset);
 
                 LoadDashboardData();
 
@@ -365,8 +365,8 @@ namespace Scottish_Glen_Asset_Tracking
 
             try
             {
-                AssetDataAccess dataAccess = new AssetDataAccess();
-                dataAccess.DeleteAsset(selectedAssetID);
+                AssetManager dataAccess = new AssetManager();
+                dataAccess.DeleteHardwareAsset(selectedAssetID);
 
                 LoadDashboardData();
 
