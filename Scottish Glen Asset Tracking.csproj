@@ -69,6 +69,7 @@
     <Compile Include="EmployeesView.Designer.cs">
       <DependentUpon>EmployeesView.cs</DependentUpon>
     </Compile>
+    <Compile Include="PasswordHasher.cs" />
     <Compile Include="ScottishGlenForm.cs">
       <SubType>Form</SubType>
     </Compile>
