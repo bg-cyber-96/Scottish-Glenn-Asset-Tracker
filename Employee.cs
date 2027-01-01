@@ -15,5 +15,6 @@ namespace Scottish_Glen_Asset_Tracking
         public string Email { get; set; }
         public int DepartmentID { get; set; }
         public string DepartmentName { get; set; }
+        public string PasswordHash { get; set; }
     }
 }
