@@ -35,11 +35,11 @@
             this.pnlTotalSoftware = new System.Windows.Forms.Panel();
             this.pnlTotalLinks = new System.Windows.Forms.Panel();
             this.lblTotalLinksTitle = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
+            this.lblTotalLinksCount = new System.Windows.Forms.Label();
             this.grpSoftwareDetails = new System.Windows.Forms.GroupBox();
             this.lblSoftwareHelp = new System.Windows.Forms.Label();
             this.lblOSName = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.txtOSName = new System.Windows.Forms.TextBox();
             this.btnRefreshSoftware = new System.Windows.Forms.Button();
             this.lblOSVersion = new System.Windows.Forms.Label();
             this.txtOSVersion = new System.Windows.Forms.TextBox();
@@ -119,7 +119,7 @@
             // pnlTotalLinks
             // 
             this.pnlTotalLinks.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlTotalLinks.Controls.Add(this.label3);
+            this.pnlTotalLinks.Controls.Add(this.lblTotalLinksCount);
             this.pnlTotalLinks.Controls.Add(this.lblTotalLinksTitle);
             this.pnlTotalLinks.Location = new System.Drawing.Point(336, 103);
             this.pnlTotalLinks.Name = "pnlTotalLinks";
@@ -136,16 +136,16 @@
             this.lblTotalLinksTitle.TabIndex = 7;
             this.lblTotalLinksTitle.Text = "Hardware Links";
             // 
-            // label3
+            // lblTotalLinksCount
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(120)))), ((int)(((byte)(184)))));
-            this.label3.Location = new System.Drawing.Point(3, 47);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(43, 50);
-            this.label3.TabIndex = 8;
-            this.label3.Text = "0";
+            this.lblTotalLinksCount.AutoSize = true;
+            this.lblTotalLinksCount.Font = new System.Drawing.Font("Segoe UI", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTotalLinksCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(52)))), ((int)(((byte)(120)))), ((int)(((byte)(184)))));
+            this.lblTotalLinksCount.Location = new System.Drawing.Point(3, 47);
+            this.lblTotalLinksCount.Name = "lblTotalLinksCount";
+            this.lblTotalLinksCount.Size = new System.Drawing.Size(43, 50);
+            this.lblTotalLinksCount.TabIndex = 8;
+            this.lblTotalLinksCount.Text = "0";
             // 
             // grpSoftwareDetails
             // 
@@ -158,7 +158,7 @@
             this.grpSoftwareDetails.Controls.Add(this.txtOSVersion);
             this.grpSoftwareDetails.Controls.Add(this.lblOSVersion);
             this.grpSoftwareDetails.Controls.Add(this.btnRefreshSoftware);
-            this.grpSoftwareDetails.Controls.Add(this.textBox1);
+            this.grpSoftwareDetails.Controls.Add(this.txtOSName);
             this.grpSoftwareDetails.Controls.Add(this.lblOSName);
             this.grpSoftwareDetails.Controls.Add(this.lblSoftwareHelp);
             this.grpSoftwareDetails.Location = new System.Drawing.Point(35, 228);
@@ -189,13 +189,13 @@
             this.lblOSName.TabIndex = 9;
             this.lblOSName.Text = "Operating System Name";
             // 
-            // textBox1
+            // txtOSName
             // 
-            this.textBox1.Location = new System.Drawing.Point(13, 108);
-            this.textBox1.MaxLength = 150;
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(390, 30);
-            this.textBox1.TabIndex = 10;
+            this.txtOSName.Location = new System.Drawing.Point(13, 108);
+            this.txtOSName.MaxLength = 150;
+            this.txtOSName.Name = "txtOSName";
+            this.txtOSName.Size = new System.Drawing.Size(390, 30);
+            this.txtOSName.TabIndex = 10;
             // 
             // btnRefreshSoftware
             // 
@@ -209,6 +209,7 @@
             this.btnRefreshSoftware.TabIndex = 11;
             this.btnRefreshSoftware.Text = "Refresh";
             this.btnRefreshSoftware.UseVisualStyleBackColor = false;
+            this.btnRefreshSoftware.Click += new System.EventHandler(this.btnRefreshSoftware_Click);
             // 
             // lblOSVersion
             // 
@@ -257,6 +258,7 @@
             this.btnAddSoftware.TabIndex = 16;
             this.btnAddSoftware.Text = "Add Software";
             this.btnAddSoftware.UseVisualStyleBackColor = false;
+            this.btnAddSoftware.Click += new System.EventHandler(this.btnAddSoftware_Click);
             // 
             // btnUpdateSoftware
             // 
@@ -267,6 +269,7 @@
             this.btnUpdateSoftware.TabIndex = 17;
             this.btnUpdateSoftware.Text = "Update";
             this.btnUpdateSoftware.UseVisualStyleBackColor = true;
+            this.btnUpdateSoftware.Click += new System.EventHandler(this.btnUpdateSoftware_Click);
             // 
             // btnDeleteSoftware
             // 
@@ -278,6 +281,7 @@
             this.btnDeleteSoftware.TabIndex = 18;
             this.btnDeleteSoftware.Text = "Delete";
             this.btnDeleteSoftware.UseVisualStyleBackColor = true;
+            this.btnDeleteSoftware.Click += new System.EventHandler(this.btnDeleteSoftware_Click);
             // 
             // btnClearSoftware
             // 
@@ -288,6 +292,7 @@
             this.btnClearSoftware.TabIndex = 19;
             this.btnClearSoftware.Text = "Clear";
             this.btnClearSoftware.UseVisualStyleBackColor = true;
+            this.btnClearSoftware.Click += new System.EventHandler(this.btnClearSoftware_Click);
             // 
             // grpInstalledOn
             // 
@@ -298,7 +303,7 @@
             this.grpInstalledOn.Controls.Add(this.lblInstalledOnHelp);
             this.grpInstalledOn.Location = new System.Drawing.Point(614, 91);
             this.grpInstalledOn.Name = "grpInstalledOn";
-            this.grpInstalledOn.Size = new System.Drawing.Size(478, 446);
+            this.grpInstalledOn.Size = new System.Drawing.Size(552, 446);
             this.grpInstalledOn.TabIndex = 8;
             this.grpInstalledOn.TabStop = false;
             this.grpInstalledOn.Text = "Installed On";
@@ -329,7 +334,7 @@
             this.cmbHardwareAsset.FormattingEnabled = true;
             this.cmbHardwareAsset.Location = new System.Drawing.Point(13, 108);
             this.cmbHardwareAsset.Name = "cmbHardwareAsset";
-            this.cmbHardwareAsset.Size = new System.Drawing.Size(334, 31);
+            this.cmbHardwareAsset.Size = new System.Drawing.Size(388, 31);
             this.cmbHardwareAsset.TabIndex = 2;
             // 
             // btnLinkSoftware
@@ -340,12 +345,13 @@
             this.btnLinkSoftware.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLinkSoftware.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLinkSoftware.ForeColor = System.Drawing.Color.White;
-            this.btnLinkSoftware.Location = new System.Drawing.Point(362, 103);
+            this.btnLinkSoftware.Location = new System.Drawing.Point(436, 103);
             this.btnLinkSoftware.Name = "btnLinkSoftware";
             this.btnLinkSoftware.Size = new System.Drawing.Size(104, 40);
             this.btnLinkSoftware.TabIndex = 3;
             this.btnLinkSoftware.Text = "Link";
             this.btnLinkSoftware.UseVisualStyleBackColor = false;
+            this.btnLinkSoftware.Click += new System.EventHandler(this.btnLinkSoftware_Click);
             // 
             // dvgInstalledOn
             // 
@@ -365,7 +371,7 @@
             this.dvgInstalledOn.RowHeadersWidth = 51;
             this.dvgInstalledOn.RowTemplate.Height = 24;
             this.dvgInstalledOn.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dvgInstalledOn.Size = new System.Drawing.Size(453, 274);
+            this.dvgInstalledOn.Size = new System.Drawing.Size(527, 274);
             this.dvgInstalledOn.TabIndex = 4;
             // 
             // dvgSoftware
@@ -386,8 +392,9 @@
             this.dvgSoftware.RowHeadersWidth = 51;
             this.dvgSoftware.RowTemplate.Height = 24;
             this.dvgSoftware.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dvgSoftware.Size = new System.Drawing.Size(1057, 150);
+            this.dvgSoftware.Size = new System.Drawing.Size(1131, 150);
             this.dvgSoftware.TabIndex = 9;
+            this.dvgSoftware.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dvgSoftware_CellClick);
             // 
             // SoftwareAssetsView
             // 
@@ -404,7 +411,7 @@
             this.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.Name = "SoftwareAssetsView";
-            this.Size = new System.Drawing.Size(1130, 720);
+            this.Size = new System.Drawing.Size(1181, 720);
             this.pnlTotalSoftware.ResumeLayout(false);
             this.pnlTotalSoftware.PerformLayout();
             this.pnlTotalLinks.ResumeLayout(false);
@@ -428,13 +435,13 @@
         private System.Windows.Forms.Label lblTotalSoftwareCount;
         private System.Windows.Forms.Panel pnlTotalSoftware;
         private System.Windows.Forms.Panel pnlTotalLinks;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblTotalLinksCount;
         private System.Windows.Forms.Label lblTotalLinksTitle;
         private System.Windows.Forms.GroupBox grpSoftwareDetails;
         private System.Windows.Forms.Label lblOSName;
         private System.Windows.Forms.Label lblSoftwareHelp;
         private System.Windows.Forms.Button btnRefreshSoftware;
-        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.TextBox txtOSName;
         private System.Windows.Forms.Button btnClearSoftware;
         private System.Windows.Forms.Button btnDeleteSoftware;
         private System.Windows.Forms.Button btnUpdateSoftware;
