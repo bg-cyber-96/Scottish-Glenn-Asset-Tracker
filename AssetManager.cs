@@ -489,5 +489,113 @@ namespace Scottish_Glen_Asset_Tracking
                 }
             }
         }
+
+        // Links a software asset to a hardware asset.
+        public int LinkSoftwareToHardware(int hardwareAssetID, int softwareAssetID)
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                string query = @"
+                    INSERT INTO dbo.HardwareSoftwareLinks
+                        (HardwareAssetID, SoftwareAssetID)
+                    VALUES
+                        (@HardwareAssetID, @SoftwareAssetID);";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.Add("@HardwareAssetID",
+                        SqlDbType.Int).Value = hardwareAssetID;
+
+                    command.Parameters.Add("@SoftwareAssetID",
+                        SqlDbType.Int).Value = softwareAssetID;
+
+                    connection.Open();
+
+                    return command.ExecuteNonQuery();
+                }
+            }
+        }
+
+        // Returns the hardware assets, a software asset is installed on.
+        public DataTable GetHardwareForSoftware(int softwareAssetID)
+        {
+            DataTable hardware = new DataTable();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                string query = @"
+                    SELECT h.HardwareAssetID, h.SystemName,
+                           e.FirstName + ' ' + e.LastName AS AssignedTo,
+                           l.LinkDate
+                    FROM dbo.HardwareSoftwareLinks AS l
+                    INNER JOIN dbo.HardwareAssets AS h
+                        ON l.HardwareAssetID = h.HardwareAssetID
+                    INNER JOIN dbo.Employees AS e
+                        ON h.EmployeeID = e.EmployeeID
+                    WHERE l.SoftwareAssetID = @SoftwareAssetID
+                    ORDER BY l.LinkDate DESC;";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.Add("@SoftwareAssetID",
+                        SqlDbType.Int).Value = softwareAssetID;
+
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(hardware);
+                    }
+                }
+            }
+
+            return hardware;
+        }
+
+        // Return the software installed on a hardware asset.
+        public DataTable ViewLinkedSoftware(int hardwareAssetID)
+        {
+            DataTable software = new DataTable();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                string query = @"
+                    SELECT s.SoftwareAssetID, s.OSName, s.OSVersion,
+                           s.Manufacturer, l.LinkDate
+                    FROM dbo.HardwareSoftwareLinks AS l
+                    INNER JOIN dbo.SoftwareAssets AS s
+                        ON l.SoftwareAssetID = s.SoftwareAssetID
+                    WHERE l.HardwareAssetID = @HardwareAssetID
+                    ORDER BY l.LinkDate DESC;";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.Add("@HardwareAssetID",
+                        SqlDbType.Int).Value = hardwareAssetID;
+
+                    using (SqlDataAdapter adapter = new SqlDataAdapter(command))
+                    {
+                        adapter.Fill(software);
+                    }
+                }
+            }
+
+            return software;
+        }
+
+        // Returns the total number of hardware-software links
+        public int GetLinkCount()
+        {
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                string query = "SELECT COUNT(*) FROM dbo.HardwareSoftwareLinks;";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    connection.Open();
+
+                    return (int)command.ExecuteScalar();
+                }
+            }
+        }
+
     }
 }
