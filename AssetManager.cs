@@ -80,7 +80,7 @@ namespace Scottish_Glen_Asset_Tracking
                     "SELECT a.HardwareAssetID, a.SystemName, a.Model, " +
                     "a.Manufacturer, a.AssetType, a.IPAddress, " +
                     "a.PurchaseDate, a.Notes, a.EmployeeID, " +
-                    "e.FirstName, e.LastName " +
+                    "e.FirstName + ' ' + e.LastName AS AssignedTo " +
                     "FROM dbo.HardwareAssets AS a " +
                     "INNER JOIN dbo.Employees AS e " +
                     "ON a.EmployeeID = e.EmployeeID " +

@@ -357,7 +357,7 @@ namespace Scottish_Glen_Asset_Tracking
                 {
                     row["DisplayName"] =
                         row["HardwareAssetID"] + " - " + row["SystemName"] +
-                        " (" + row["FirstName"] + " " + row["LastName"] + ")";
+                        " (" + row["AssignedTo"] + ")";
                 }
 
                 cmbHardwareAsset.DataSource = hardware;
