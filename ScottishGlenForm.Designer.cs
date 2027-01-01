@@ -131,7 +131,7 @@
             this.btnAssets.Name = "btnAssets";
             this.btnAssets.Size = new System.Drawing.Size(170, 45);
             this.btnAssets.TabIndex = 0;
-            this.btnAssets.Text = "Assets";
+            this.btnAssets.Text = "Hardware Assets";
             this.btnAssets.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnAssets.UseVisualStyleBackColor = false;
             this.btnAssets.Click += new System.EventHandler(this.btnAssets_Click);
