@@ -29,6 +29,7 @@ namespace Scottish_Glen_Asset_Tracking
 
             LoadSoftwareData();
             LoadSoftwareDetails();
+            LoadHardwareIntoComboBox();
         }
 
         private void LoadSoftwareData()
@@ -39,6 +40,9 @@ namespace Scottish_Glen_Asset_Tracking
 
                 lblTotalSoftwareCount.Text =
                     assetManager.GetSoftwareAssetCount().ToString();
+
+                lblTotalLinksCount.Text =
+                    assetManager.GetLinkCount().ToString();
 
                 dvgSoftware.DataSource = assetManager.GetSoftwareAssets();
 
@@ -207,6 +211,9 @@ namespace Scottish_Glen_Asset_Tracking
             // A row is selected, so Update and Delete can now be used
             btnUpdateSoftware.Enabled = true;
             btnDeleteSoftware.Enabled = true;
+
+            grpInstalledOn.Enabled = true;
+            LoadInstalledOn();
         }
 
         // Clears the selection and refills the boxes with this computer's details
@@ -220,6 +227,10 @@ namespace Scottish_Glen_Asset_Tracking
 
             btnUpdateSoftware.Enabled = false;
             btnDeleteSoftware.Enabled = false;
+
+            grpInstalledOn.Enabled = false;
+            dvgInstalledOn.DataSource = null;
+            cmbHardwareAsset.SelectedIndex = -1;
         }
 
         private void btnClearSoftware_Click(object sender, EventArgs e)
@@ -327,6 +338,125 @@ namespace Scottish_Glen_Asset_Tracking
                 MessageBox.Show(
                     "Unable to delete the software asset.\n\n" + ex.Message,
                     "Delete Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        // Fills the hardware dropdown.
+        private void LoadHardwareIntoComboBox()
+        {
+            try
+            {
+                AssetManager assetManager = new AssetManager();
+                DataTable hardware = assetManager.ViewHardwareAssets();
+
+                hardware.Columns.Add("DisplayName", typeof(string));
+
+                foreach (DataRow row in hardware.Rows)
+                {
+                    row["DisplayName"] =
+                        row["HardwareAssetID"] + " - " + row["SystemName"] +
+                        " (" + row["FirstName"] + " " + row["LastName"] + ")";
+                }
+
+                cmbHardwareAsset.DataSource = hardware;
+                cmbHardwareAsset.DisplayMember = "DisplayName";
+                cmbHardwareAsset.ValueMember = "HardwareAssetID";
+                cmbHardwareAsset.SelectedIndex = -1;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to load hardware assets.\n\n" + ex.Message,
+                    "Hardware Loading Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        // Shows in which hardware asset the selected software is installed on.
+        private void LoadInstalledOn()
+        {
+            try
+            {
+                AssetManager assetManager = new AssetManager();
+
+                dvgInstalledOn.DataSource =
+                    assetManager.GetHardwareForSoftware(selectedSoftwareID);
+
+                dvgInstalledOn.Columns["HardwareAssetID"].HeaderText = "ID";
+                dvgInstalledOn.Columns["SystemName"].HeaderText = "System Name";
+                dvgInstalledOn.Columns["AssignedTo"].HeaderText = "Assigned To";
+                dvgInstalledOn.Columns["LinkDate"].HeaderText = "Linked On";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to load installations.\n\n" + ex.Message,
+                    "Installed On Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnLinkSoftware_Click(object sender, EventArgs e)
+        {
+            if (selectedSoftwareID == 0)
+            {
+                MessageBox.Show(
+                    "Please select a software asset in the list first.",
+                    "No Software Selected",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            if (cmbHardwareAsset.SelectedIndex == -1)
+            {
+                MessageBox.Show(
+                    "Please choose the hardware asset this software is installed on.",
+                    "Hardware Required",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            int hardwareAssetID = Convert.ToInt32(cmbHardwareAsset.SelectedValue);
+
+            try
+            {
+                AssetManager assetManager = new AssetManager();
+                assetManager.LinkSoftwareToHardware(hardwareAssetID, selectedSoftwareID);
+
+                LoadInstalledOn();
+
+                lblTotalLinksCount.Text = assetManager.GetLinkCount().ToString();
+
+                MessageBox.Show(
+                    "Software linked to the hardware asset. " +
+                    "Today's date has been recorded.",
+                    "Link Created",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                cmbHardwareAsset.SelectedIndex = -1;
+            }
+            catch (SqlException ex) when (IsDuplicateError(ex))
+            {
+                MessageBox.Show(
+                    "This software is already linked to that hardware asset.",
+                    "Link Already Exists",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to link the software.\n\n" + ex.Message,
+                    "Link Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
