@@ -43,12 +43,46 @@ namespace Scottish_Glen_Asset_Tracking
                     dataAccess.GetEmployeeCount().ToString();
 
                 dgvAssets.DataSource = dataAccess.ViewHardwareAssets();
+
+                dgvAssets.Columns["HardwareAssetID"].HeaderText = "ID";
+                dgvAssets.Columns["SystemName"].HeaderText = "System Name";
+                dgvAssets.Columns["AssetType"].HeaderText = "Type";
+                dgvAssets.Columns["IPAddress"].HeaderText = "IP Address";
+                dgvAssets.Columns["PurchaseDate"].HeaderText = "Purchase Date";
+                dgvAssets.Columns["AssignedTo"].HeaderText = "Assigned To";
+
+                dgvAssets.Columns["EmployeeID"].Visible = false;
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
                     "Unable to load dashboard data.\n\n" + ex.Message,
                     "Dashboard Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        // Shows the software installed on the selected hardware asset
+        private void LoadInstalledSoftware()
+        {
+            try
+            {
+                AssetManager assetManager = new AssetManager();
+
+                dgvInstalledSoftware.DataSource =
+                    assetManager.ViewLinkedSoftware(selectedAssetID);
+
+                dgvInstalledSoftware.Columns["SoftwareAssetID"].Visible = false;
+                dgvInstalledSoftware.Columns["OSName"].HeaderText = "OS Name";
+                dgvInstalledSoftware.Columns["OSVersion"].HeaderText = "Version";
+                dgvInstalledSoftware.Columns["LinkDate"].HeaderText = "Linked On";
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to load installed software.\n\n" + ex.Message,
+                    "Installed Software Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
@@ -124,6 +158,8 @@ namespace Scottish_Glen_Asset_Tracking
 
             btnUpdateAsset.Enabled = false;
             btnDeleteAsset.Enabled = false;
+
+            dgvInstalledSoftware.DataSource = null;
         }
 
         private void btnRefreshHardware_Click(object sender, EventArgs e)
@@ -251,6 +287,8 @@ namespace Scottish_Glen_Asset_Tracking
             // Enable editing for the selected asset.
             btnUpdateAsset.Enabled = true;
             btnDeleteAsset.Enabled = true;
+
+            LoadInstalledSoftware();
         }
 
         private void btnUpdateAsset_Click(object sender, EventArgs e)
