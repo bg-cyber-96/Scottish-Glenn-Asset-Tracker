@@ -97,9 +97,96 @@ namespace Scottish_Glen_Asset_Tracking
             return value == null || value == "Unknown" ? "" : value;
         }
 
+        // A check to the fields before saving. Returns false and tells the
+        // user which fields to complete if anything is missing.
+        private bool ValidateSoftwareInput()
+        {
+            string missing = "";
+
+            if (string.IsNullOrWhiteSpace(txtOSName.Text))
+                missing += "\n- OS Name";
+
+            if (string.IsNullOrWhiteSpace(txtOSVersion.Text))
+                missing += "\n- Version";
+
+            if (string.IsNullOrWhiteSpace(txtOSManufacturer.Text))
+                missing += "\n- Manufacturer";
+
+            if (missing != "")
+            {
+                MessageBox.Show(
+                    "Please complete the following fields:" + missing,
+                    "Missing Software Details",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return false;
+            }
+
+            return true;
+        }
+
+        // Builds a SoftwareAsset from the values in the text boxes
+        private SoftwareAsset ReadSoftwareFromForm()
+        {
+            return new SoftwareAsset
+            {
+                SoftwareAssetID = selectedSoftwareID,
+                OSName = txtOSName.Text.Trim(),
+                OSVersion = txtOSVersion.Text.Trim(),
+                Manufacturer = txtOSManufacturer.Text.Trim()
+            };
+        }
+
+        // Returns TRUE if the SQL Server rejects the save, because
+        // the same OS name, version and manufacturer already exist
+        private static bool IsDuplicateError(SqlException ex)
+        {
+            return ex.Number == 2627 || ex.Number == 2601;
+        }
+
         private void btnRefreshSoftware_Click(object sender, EventArgs e)
         {
             LoadSoftwareDetails();
+        }
+
+        private void btnAddSoftware_Click(object sender, EventArgs e)
+        {
+            if (!ValidateSoftwareInput())
+            {
+                return;
+            }
+
+            try
+            {
+                AssetManager assetManager = new AssetManager();
+                assetManager.AddSoftwareAsset(ReadSoftwareFromForm());
+
+                LoadSoftwareData();
+
+                MessageBox.Show(
+                    "Software asset added successfully.",
+                    "Software Saved",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (SqlException ex) when (IsDuplicateError(ex))
+            {
+                MessageBox.Show(
+                    "This software asset already exists.\n\n" +
+                    "Select it in the list instead of adding it again.",
+                    "Duplicate Software",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to add the software asset.\n\n" + ex.Message,
+                    "Save Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
     }
 }
