@@ -188,5 +188,148 @@ namespace Scottish_Glen_Asset_Tracking
                     MessageBoxIcon.Error);
             }
         }
+
+        private void dvgSoftware_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+            {
+                return;
+            }
+
+            DataGridViewRow row = dvgSoftware.Rows[e.RowIndex];
+
+            selectedSoftwareID = Convert.ToInt32(row.Cells["SoftwareAssetID"].Value);
+
+            txtOSName.Text = row.Cells["OSName"].Value?.ToString() ?? "";
+            txtOSVersion.Text = row.Cells["OSVersion"].Value?.ToString() ?? "";
+            txtOSManufacturer.Text = row.Cells["Manufacturer"].Value?.ToString() ?? "";
+
+            // A row is selected, so Update and Delete can now be used
+            btnUpdateSoftware.Enabled = true;
+            btnDeleteSoftware.Enabled = true;
+        }
+
+        // Clears the selection and refills the boxes with this computer's details
+        private void ClearSoftwareForm()
+        {
+            selectedSoftwareID = 0;
+
+            dvgSoftware.ClearSelection();
+
+            LoadSoftwareDetails();
+
+            btnUpdateSoftware.Enabled = false;
+            btnDeleteSoftware.Enabled = false;
+        }
+
+        private void btnClearSoftware_Click(object sender, EventArgs e)
+        {
+            ClearSoftwareForm();
+        }
+
+        private void btnUpdateSoftware_Click(object sender, EventArgs e)
+        {
+            if (selectedSoftwareID == 0)
+            {
+                MessageBox.Show(
+                    "Please select a software asset to update.",
+                    "No Software Selected",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            if (!ValidateSoftwareInput())
+            {
+                return;
+            }
+
+            try
+            {
+                AssetManager assetManager = new AssetManager();
+                assetManager.UpdateSoftwareAsset(ReadSoftwareFromForm());
+
+                LoadSoftwareData();
+
+                MessageBox.Show(
+                    "Software asset updated successfully.",
+                    "Software Updated",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                ClearSoftwareForm();
+            }
+            catch (SqlException ex) when (IsDuplicateError(ex))
+            {
+                MessageBox.Show(
+                    "Another software asset already has this OS name, " +
+                    "version and manufacturer.",
+                    "Duplicate Software",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to update the software asset.\n\n" + ex.Message,
+                    "Update Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnDeleteSoftware_Click(object sender, EventArgs e)
+        {
+            if (selectedSoftwareID == 0)
+            {
+                MessageBox.Show(
+                    "Please select a software asset to delete.",
+                    "No Software Selected",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            // Deleting also removes the software's hardware links
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to delete software asset ID " +
+                selectedSoftwareID + "?\n\n" +
+                "Its links to hardware assets will also be removed. " +
+                "This action cannot be undone.",
+                "Confirm Software Deletion",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (result != DialogResult.Yes)
+            {
+                return;
+            }
+
+            try
+            {
+                AssetManager assetManager = new AssetManager();
+                assetManager.DeleteSoftwareAsset(selectedSoftwareID);
+
+                LoadSoftwareData();
+
+                MessageBox.Show(
+                    "Software asset deleted successfully.",
+                    "Software Deleted",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
+                ClearSoftwareForm();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Unable to delete the software asset.\n\n" + ex.Message,
+                    "Delete Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
     }
 }
