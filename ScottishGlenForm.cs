@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace Scottish_Glen_Asset_Tracking
 {
-    public partial class ScottishGelnForm : Form
+    public partial class ScottishGlenForm : Form
     {
-        public ScottishGelnForm()
+        public ScottishGlenForm()
         {
             InitializeComponent();
 
@@ -63,6 +63,11 @@ namespace Scottish_Glen_Asset_Tracking
         private void btnDepartments_Click(object sender, EventArgs e)
         {
             ShowView(new DepartmentsView());
+        }
+
+        private void btnSoftware_Click(object sender, EventArgs e)
+        {
+            ShowView(new SoftwareAssetsView());
         }
     }
   

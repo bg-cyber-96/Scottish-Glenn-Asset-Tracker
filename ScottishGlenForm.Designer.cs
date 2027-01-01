@@ -1,6 +1,6 @@
 ﻿namespace Scottish_Glen_Asset_Tracking
 {
-    partial class ScottishGelnForm
+    partial class ScottishGlenForm
     {
         /// <summary>
         /// Required designer variable.
@@ -36,6 +36,7 @@
             this.btnEmployees = new System.Windows.Forms.Button();
             this.btnAssets = new System.Windows.Forms.Button();
             this.pnlMainContent = new System.Windows.Forms.Panel();
+            this.btnSoftware = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlNavigation.SuspendLayout();
             this.SuspendLayout();
@@ -77,6 +78,7 @@
             // pnlNavigation
             // 
             this.pnlNavigation.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(230)))), ((int)(((byte)(241)))));
+            this.pnlNavigation.Controls.Add(this.btnSoftware);
             this.pnlNavigation.Controls.Add(this.btnDepartments);
             this.pnlNavigation.Controls.Add(this.btnEmployees);
             this.pnlNavigation.Controls.Add(this.btnAssets);
@@ -93,7 +95,7 @@
             this.btnDepartments.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDepartments.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDepartments.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(59)))), ((int)(((byte)(83)))));
-            this.btnDepartments.Location = new System.Drawing.Point(12, 205);
+            this.btnDepartments.Location = new System.Drawing.Point(12, 275);
             this.btnDepartments.Name = "btnDepartments";
             this.btnDepartments.Size = new System.Drawing.Size(170, 45);
             this.btnDepartments.TabIndex = 2;
@@ -109,7 +111,7 @@
             this.btnEmployees.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnEmployees.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEmployees.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(59)))), ((int)(((byte)(83)))));
-            this.btnEmployees.Location = new System.Drawing.Point(12, 135);
+            this.btnEmployees.Location = new System.Drawing.Point(12, 205);
             this.btnEmployees.Name = "btnEmployees";
             this.btnEmployees.Size = new System.Drawing.Size(170, 45);
             this.btnEmployees.TabIndex = 1;
@@ -144,7 +146,23 @@
             this.pnlMainContent.Size = new System.Drawing.Size(600, 360);
             this.pnlMainContent.TabIndex = 2;
             // 
-            // Form1
+            // btnSoftware
+            // 
+            this.btnSoftware.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.btnSoftware.FlatAppearance.BorderSize = 0;
+            this.btnSoftware.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSoftware.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSoftware.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(36)))), ((int)(((byte)(59)))), ((int)(((byte)(83)))));
+            this.btnSoftware.Location = new System.Drawing.Point(12, 135);
+            this.btnSoftware.Name = "btnSoftware";
+            this.btnSoftware.Size = new System.Drawing.Size(170, 45);
+            this.btnSoftware.TabIndex = 3;
+            this.btnSoftware.Text = "Software Assets";
+            this.btnSoftware.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnSoftware.UseVisualStyleBackColor = false;
+            this.btnSoftware.Click += new System.EventHandler(this.btnSoftware_Click);
+            // 
+            // ScottishGlenForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -152,7 +170,7 @@
             this.Controls.Add(this.pnlMainContent);
             this.Controls.Add(this.pnlNavigation);
             this.Controls.Add(this.pnlHeader);
-            this.Name = "Form1";
+            this.Name = "ScottishGlenForm";
             this.Text = "Form1";
             this.Load += new System.EventHandler(this.Form1_Load);
             this.pnlHeader.ResumeLayout(false);
@@ -172,6 +190,7 @@
         private System.Windows.Forms.Button btnEmployees;
         private System.Windows.Forms.Button btnAssets;
         private System.Windows.Forms.Panel pnlMainContent;
+        private System.Windows.Forms.Button btnSoftware;
     }
 }
 
